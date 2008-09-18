@@ -32,12 +32,14 @@
     <p>
       ${help}
     </p>
-    ${state_button("leave" + name, name, _("here"),
-              "return deletetoggle(this, disable_ui);", "",
-              fmt = _("Click %(here)s to disable this feature."), 
-              fmt_param = "here",
-              question = _("are you sure?"),
-              yes = _("yes"), no = _("no"))}
+    %if c.user_is_loggedin:
+      ${state_button("leave" + name, name, _("here"),
+                "return deletetoggle(this, disable_ui);", "",
+                fmt = _("Click %(here)s to disable this feature."), 
+                fmt_param = "here",
+                question = _("are you sure?"),
+                yes = _("yes"), no = _("no"))}
+    %endif
     ${state_button("nvm" + name, name, _("here"),
               "hide('%s-help'); return false;" % name, "",
               fmt = _("Click %(here)s to close help."),
