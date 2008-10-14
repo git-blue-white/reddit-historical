@@ -33,6 +33,9 @@ if (window.reddit_url)  { write_string += encodeURIComponent(reddit_url); }
 else { write_string += encodeURIComponent('${thing.referer}');}
 if (window.reddit_title) { write_string += '&title=' + encodeURIComponent(reddit_title); }
 if (window.reddit_css) { write_string += '&css=' + encodeURIComponent(reddit_css); }
+if (window.reddit_bgcolor) { write_string += '&bgcolor=' + encodeURIComponent(reddit_bgcolor); }
+if (window.reddit_bordercolor) { write_string += '&bordercolor=' + encodeURIComponent(reddit_bordercolor); }
+write_string += '&width=${thing.width}';
 write_string += '" height="${thing.height}" width="${thing.width}" scrolling="no" frameborder="0"></iframe>';
 document.write(write_string);
 })()
