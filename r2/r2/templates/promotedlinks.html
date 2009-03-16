@@ -47,4 +47,37 @@
       </li>
     %endfor
   </ul>
+
+  %if thing.recent:
+  <h1>${_('promotions this month')}</h1>
+  
+  <table class="traffic-table">
+    <tr>
+      <th colspan="2">Impresions</th>
+      <th colspan="2">Clicks</th>
+      <th></th>
+      <th></th>
+    </tr>
+    <tr>
+      <th>unique</th>
+      <th>total</th>
+      <th>unique</th>
+      <th>total</th>
+      <th>points</th>
+      <th>title</th>
+    </tr>
+    %for link, uimp, nimp, ucli, ncli in thing.recent:
+    <tr>
+      <td>${uimp}</td>
+      <td>${nimp}</td>
+      <td>${ucli}</td>
+      <td>${ncli}</td>
+      <td>${link._ups - link._downs}</td>
+      <td>
+        <a class="title" href="${link.permalink}">${link.title}</a>
+      </td>
+    </tr>
+    %endfor
+  </table>
+  %endif
 </div>
