@@ -23,7 +23,7 @@
    from r2.lib.template_helpers import get_domain
  %>
 
-<% domain = get_domain(True) %>
+<% domain = get_domain(False) %>
 
 <div class="instructions">
   <h1>${_("put %(site)s buttons on your site") % dict(site=c.site.name)}</h1>
@@ -89,6 +89,10 @@
           <p><strong>${_("specify a url")}</strong><br />
             ${_("useful in places like blogs, where you want to link to the post's permalink")}</p>
           <code>${drawoption('url','[URL]')}</code>
+        </li>
+        <li>
+          <p><strong>${_("specify a community to target")}</strong></p>
+          <code>${drawoption('target','[COMMUNITY]')}</code>
         </li>
         <li>
           <p><strong>${_("specify a title")}</strong></p>
@@ -174,9 +178,9 @@ $(function() {
 <%def name="draw_interactive(type)">
 %if type:
   <script type="text/javascript" 
-          src="http://${domain}/button.js?t=${type}"></script>
+          src="http://${domain}/static/button/button${type}.js"></script>
 %else:
-  <script type="text/javascript" src="http://${domain}/button.js"></script>
+  <script type="text/javascript" src="http://${domain}/static/button/button1.js"></script>
 %endif
 </%def>
 
@@ -190,6 +194,6 @@ $(function() {
   reddit_bgcolor = "FF3";
   reddit_bordercolor = "00F";
 </script>
-<script type="text/javascript" src="http://${domain}/button.js?t=3"></script>
+<script type="text/javascript" src="http://${domain}/static/button/button3.js"></script>
 </%def>
 
