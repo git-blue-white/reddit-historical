@@ -29,3 +29,5 @@ ${_("You've received a new message!")}
 ${unsafe(thing.comment.body)}
 
 ${_("View on the web")}: ${thing.permalink}
+
+${_("Unsubscribe")}: ${thing.unsubscribe_link}
